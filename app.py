@@ -73,9 +73,9 @@ STAGE_ORDER = [s[0] for s in STAGES]
 @st.cache_data(ttl=600, show_spinner="📡  Fetching data from Airtable…")
 def fetch_airtable_data() -> pd.DataFrame:
     """Pull all records from Airtable and return a tidy wide DataFrame."""
-    api   = Api(AIRTABLE_TOKEN)
+    api   = Api(AIRTABLE_TOKEN, use_field_ids=True)
     table = api.table(BASE_ID, TABLE_NAME)
-    records = table.all(return_fields_by_field_id=True)
+    records = table.all()
 
     rows = [r["fields"] for r in records]
 
