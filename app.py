@@ -42,8 +42,8 @@ TABLE_NAME     = "Impeller Database"
 # deleted and recreated in Airtable.
 ID_COLS = {
     "flduXVVUwqHSWynnn": "Unique ID",
-    "fldFOJeM59A3Aqov0": "TPU WO",        # formula field → plain string
-    "fldDIX2sKtcZJFX0g": "Assembly WO",   # formula field → plain string
+    "fldAq6iAIPldOgR7s": "TPU WO",        # formula field → plain string
+    "fldkj0KoLIs5uDsrc": "Assembly WO",   # formula field → plain string
 }
 
 MEASUREMENT_COLS = {
