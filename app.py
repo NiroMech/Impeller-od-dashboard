@@ -36,20 +36,34 @@ BASE_ID        = "appaEJDKplqKYpCC8"
 TABLE_NAME     = "Impeller Database"
 
 # ──────────────────────────────────────────────────────────────────────────────
-# COLUMN DEFINITIONS  – map raw Airtable field name → tidy label
+# COLUMN DEFINITIONS  – map stable Airtable field IDs to dashboard labels
 # ──────────────────────────────────────────────────────────────────────────────
+# Airtable field IDs survive field renames. Update an ID here only if its field is
+# deleted and recreated in Airtable.
 ID_COLS = {
-    "unique ID #"       : "Unique ID",
-    "TPU WO name"       : "TPU WO",        # formula field → plain string
-    "Assembly WO name"  : "Assembly WO",   # formula field → plain string
+    "flduXVVUwqHSWynnn": "Unique ID",
+    "fldFOJeM59A3Aqov0": "TPU WO",        # formula field → plain string
+    "fldDIX2sKtcZJFX0g": "Assembly WO",   # formula field → plain string
 }
 
-# Ordered stage tuples: (stage_label, eff_col, hyd_col)
+MEASUREMENT_COLS = {
+    "fldxoozxcCEm50vh8": "Effective OD - Frame",
+    "fldmgnzpqTdrLGDpz": "Hydraulic OD - Frame",
+    "fldZsuGXgE2ZilEkY": "OD Effective - After Mercedes",
+    "fldeXFnfjG9vRBDiJ": "Hydraulic OD - After Mercedes",
+    "fldqwDFif1TOuWL5S": "Effective OD - After Spray",
+    "fld1pzhFooPYTfzEg": "Hydraulic OD - After Spray",
+    "fldtOEIWAhh5VrbSH": "Effective OD - Final",
+    "fld5gJNj6JbPScVav": "Hydraulic OD - Final",
+}
+FIELD_LABELS = {**ID_COLS, **MEASUREMENT_COLS}
+
+# Ordered stage tuples: (stage_label, effective_field_id, hydraulic_field_id)
 STAGES = [
-    ("Frame",    "Effective OD - Frame",           "Hydraulic OD - Frame"),
-    ("Mercedes", "OD Effective - After Mercedes",  "Hydraulic OD - After Mercedes"),
-    ("Spray",    "Effective OD - After Spray",     "Hydraulic OD - After Spray"),
-    ("Final",    "Effective OD - Final",            "Hydraulic OD - Final"),
+    ("Frame",    "fldxoozxcCEm50vh8",  "fldmgnzpqTdrLGDpz"),
+    ("Mercedes", "fldZsuGXgE2ZilEkY",  "fldeXFnfjG9vRBDiJ"),
+    ("Spray",    "fldqwDFif1TOuWL5S",  "fld1pzhFooPYTfzEg"),
+    ("Final",    "fldtOEIWAhh5VrbSH",  "fld5gJNj6JbPScVav"),
 ]
 STAGE_ORDER = [s[0] for s in STAGES]
 
@@ -61,7 +75,7 @@ def fetch_airtable_data() -> pd.DataFrame:
     """Pull all records from Airtable and return a tidy wide DataFrame."""
     api   = Api(AIRTABLE_TOKEN)
     table = api.table(BASE_ID, TABLE_NAME)
-    records = table.all()
+    records = table.all(return_fields_by_field_id=True)
 
     rows = [r["fields"] for r in records]
 
@@ -670,7 +684,7 @@ if n_lines > 50:
 with st.expander("🗄️ View Raw Data Table", expanded=False):
     st.markdown(f"Showing **{len(filtered_df):,}** records after filtering.")
     st.dataframe(
-        filtered_df.reset_index(drop=True),
+        filtered_df.rename(columns=FIELD_LABELS).reset_index(drop=True),
         use_container_width=True,
         height=300,
     )
