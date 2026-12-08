@@ -140,7 +140,7 @@ def melt_to_long(df: pd.DataFrame, dimension: str) -> pd.DataFrame:
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-# CUSTOM CSS  – premium, dark-mode-aware styling
+# CUSTOM CSS  – light-only styling
 # ──────────────────────────────────────────────────────────────────────────────
 CUSTOM_CSS = """
 <style>
@@ -152,11 +152,11 @@ html, body, [class*="css"] {
 
 /* Sidebar */
 [data-testid="stSidebar"] {
-    background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
-    border-right: 1px solid #334155;
+    background: linear-gradient(160deg, #f8fafc 0%, #eef2ff 100%);
+    border-right: 1px solid #e2e8f0;
 }
 [data-testid="stSidebar"] * {
-    color: #e2e8f0 !important;
+    color: #0f172a !important;
 }
 [data-testid="stSidebar"] .stButton>button {
     background: linear-gradient(135deg, #6366f1, #8b5cf6);
@@ -183,7 +183,7 @@ html, body, [class*="css"] {
 /* Section headers */
 h1 { font-weight: 700; letter-spacing: -0.5px; }
 h2 { font-weight: 600; }
-h3 { font-weight: 600; color: #818cf8; }
+h3 { font-weight: 600; color: #4f46e5; }
 
 /* Expander */
 details summary { font-weight: 600; }
@@ -250,8 +250,6 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown("### 🎨 Appearance")
-
-    dark_mode = st.toggle("🌙 Dark Mode", value=True)
 
     color_theme = st.selectbox(
         "Box Plot Color Theme",
@@ -327,21 +325,21 @@ long_df   = long_df[long_df["Unique ID"].isin(valid_ids)]
 # COLOR PALETTE SELECTION
 # ──────────────────────────────────────────────────────────────────────────────
 THEME_COLORS = {
-    "Indigo / Purple": {"box": "#6366f1", "line_base": "#a5b4fc", "accent": "#818cf8"},
-    "Sky Blue":        {"box": "#0ea5e9", "line_base": "#7dd3fc", "accent": "#38bdf8"},
-    "Emerald Green":   {"box": "#10b981", "line_base": "#6ee7b7", "accent": "#34d399"},
-    "Rose Red":        {"box": "#f43f5e", "line_base": "#fda4af", "accent": "#fb7185"},
-    "Amber":           {"box": "#f59e0b", "line_base": "#fcd34d", "accent": "#fbbf24"},
+    "Indigo / Purple": {"box": "#4f46e5", "line_base": "#4f46e5", "accent": "#4338ca"},
+    "Sky Blue":        {"box": "#0284c7", "line_base": "#0369a1", "accent": "#0369a1"},
+    "Emerald Green":   {"box": "#059669", "line_base": "#047857", "accent": "#047857"},
+    "Rose Red":        {"box": "#e11d48", "line_base": "#be123c", "accent": "#be123c"},
+    "Amber":           {"box": "#d97706", "line_base": "#b45309", "accent": "#b45309"},
 }
 theme = THEME_COLORS[color_theme]
 
 box_color  = theme["box"]
 line_color = theme["line_base"]
-plotly_tpl = "plotly_dark" if dark_mode else "plotly_white"
-bg_color   = "#0f172a" if dark_mode else "#ffffff"
-paper_bg   = "#1e293b" if dark_mode else "#f8fafc"
-font_color = "#e2e8f0" if dark_mode else "#000000"
-grid_color = "rgba(148,163,184,0.2)" if dark_mode else "#000000"
+plotly_tpl = "plotly_white"
+bg_color   = "#ffffff"
+paper_bg   = "#ffffff"
+font_color = "#0f172a"
+grid_color = "#e2e8f0"
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -623,7 +621,7 @@ fig.update_layout(
         categoryorder = "array",
         categoryarray = STAGE_ORDER,
         showgrid      = True,
-        gridcolor     = "rgba(148,163,184,0.2)",
+        gridcolor     = grid_color,
         zeroline      = False,
         layer         = "below traces",
     ),
